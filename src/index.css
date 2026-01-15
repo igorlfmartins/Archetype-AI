@@ -1,0 +1,41 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;500;700&family=Oswald:wght@400;500;700&family=Space+Mono:ital,wght@0,400;0,700;1,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply bg-background text-text font-body antialiased selection:bg-accent selection:text-background;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display uppercase tracking-tight;
+  }
+}
+
+@media print {
+  @page {
+    size: landscape;
+    margin: 0;
+  }
+  body {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    background-color: #050505 !important;
+    color: #e5e5e5 !important;
+  }
+  #brand-book-slides-container {
+    width: 100vw;
+    height: 100vh;
+    border: none;
+    box-shadow: none;
+  }
+  /* Hide UI elements during print */
+  button, .control-bar, .flex.space-x-8, .text-xs.font-mono.text-gray-600.absolute.bottom-8.right-8 {
+    display: none !important;
+  }
+  /* Ensure slide content is visible */
+  .text-xs.font-mono.text-gray-500.uppercase.tracking-widest {
+    display: block !important;
+  }
+}
