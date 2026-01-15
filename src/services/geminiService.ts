@@ -1,4 +1,4 @@
-import { GoogleGenerativeAI, SchemaType } from '@google/generative-ai';
+import { GoogleGenerativeAI, SchemaType, type Schema } from '@google/generative-ai';
 import { BrandDNA } from '../types';
 
 const API_KEY = import.meta.env.VITE_GOOGLE_API_KEY || '';
@@ -16,13 +16,13 @@ const modelPro = genAI.getGenerativeModel({ model: 'gemini-1.5-pro' }); // Using
 // Model with Tools (for Research Phase)
 const modelResearch = genAI.getGenerativeModel({
   model: 'gemini-1.5-pro',
-  tools: [{ googleSearch: {} }],
+  tools: [{ googleSearchRetrieval: {} }],
 });
 
 // Model for Image Generation (Placeholder logic for now as SDK support varies)
 // const modelImage = genAI.getGenerativeModel({ model: 'gemini-2.0-flash-exp' }); 
 
-const brandDNASchema = {
+const brandDNASchema: Schema = {
   type: SchemaType.OBJECT,
   properties: {
     identity: {
@@ -77,7 +77,7 @@ const brandDNASchema = {
         properties: {
           title: { type: SchemaType.STRING },
           markdown_body: { type: SchemaType.STRING },
-          layout_type: { type: SchemaType.STRING, enum: ['title', 'image-left', 'image-right', 'center', 'columns'] },
+          layout_type: { type: SchemaType.STRING, enum: ['title', 'image-left', 'image-right', 'center', 'columns'], format: 'enum' },
         },
         required: ['title', 'markdown_body', 'layout_type'],
       },
@@ -191,6 +191,7 @@ export const geminiService = {
         return { ...slide, markdown_body: newBody };
       });
 
+      console.debug('ARCHETYPE AI :: BrandDNA Result', brandDNA);
       return brandDNA;
 
     } catch (error) {
